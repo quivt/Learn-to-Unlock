@@ -1,0 +1,570 @@
+openapi: 3.0.3
+info:
+  title: Learn to Unlock API
+  description: |
+    Backend API for the Learn to Unlock browser extension.
+    Provides vocabulary generation, topic management, and AI integration services.
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@learntounlock.example.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:8000/api
+    description: Local development server
+  - url: https://api.learntounlock.example.com/api
+    description: Production server
+
+tags:
+  - name: Tasks
+    description: Vocabulary task generation endpoints
+  - name: Topics
+    description: Topic management and listing
+  - name: Vocabulary
+    description: Vocabulary word queries
+  - name: Health
+    description: API health and status checks
+
+paths:
+  /health:
+    get:
+      tags:
+        - Health
+      summary: Health check endpoint
+      description: Returns API status and version information
+      operationId: healthCheck
+      responses:
+        '200':
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "healthy"
+                  version:
+                    type: string
+                    example: "1.0.0"
+                  timestamp:
+                    type: string
+                    format: date-time
+                    example: "2026-01-22T10:30:00Z"
+
+  /tasks/generate:
+    post:
+      tags:
+        - Tasks
+      summary: Generate vocabulary learning task
+      description: |
+        Generates a vocabulary learning task based on selected topics and preferences.
+        Returns either a text-input or image-recognition task.
+        Uses caching to minimize AI API costs.
+      operationId: generateTask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - topics
+              properties:
+                topics:
+                  type: array
+                  description: Array of topic slugs to select vocabulary from
+                  items:
+                    type: string
+                  example: ["business", "technology"]
+                  minItems: 1
+                difficulty:
+                  type: string
+                  description: Desired difficulty level
+                  enum: [beginner, intermediate, advanced]
+                  default: intermediate
+                taskType:
+                  type: string
+                  description: Preferred task type (random if not specified)
+                  enum: [text-input, image-recognition, random]
+                  default: random
+                excludeWords:
+                  type: array
+                  description: Words to exclude from selection (recently learned)
+                  items:
+                    type: string
+                  example: ["serendipity", "telescope"]
+                  maxItems: 100
+      responses:
+        '200':
+          description: Task generated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VocabularyTask'
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error or AI API failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /topics:
+    get:
+      tags:
+        - Topics
+      summary: List all available topics
+      description: Returns list of all vocabulary topics with metadata
+      operationId: listTopics
+      responses:
+        '200':
+          description: Topics retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Topic'
+                  meta:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                        example: 10
+
+  /topics/{slug}:
+    get:
+      tags:
+        - Topics
+      summary: Get single topic details
+      description: Returns detailed information about a specific topic
+      operationId: getTopic
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          description: Topic slug identifier
+          schema:
+            type: string
+          example: business
+      responses:
+        '200':
+          description: Topic retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Topic'
+        '404':
+          description: Topic not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /vocabulary:
+    get:
+      tags:
+        - Vocabulary
+      summary: Query vocabulary words
+      description: |
+        Search and filter vocabulary words by various criteria.
+        Supports pagination for large result sets.
+      operationId: queryVocabulary
+      parameters:
+        - name: topic
+          in: query
+          description: Filter by topic slug
+          schema:
+            type: string
+          example: business
+        - name: difficulty
+          in: query
+          description: Filter by difficulty level
+          schema:
+            type: string
+            enum: [beginner, intermediate, advanced]
+        - name: search
+          in: query
+          description: Search in word, definition, or example sentence
+          schema:
+            type: string
+          example: serendipity
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: per_page
+          in: query
+          description: Items per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Vocabulary words retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/VocabularyWord'
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 20
+                      total:
+                        type: integer
+                        example: 487
+                      last_page:
+                        type: integer
+                        example: 25
+                  links:
+                    type: object
+                    properties:
+                      first:
+                        type: string
+                        format: uri
+                      last:
+                        type: string
+                        format: uri
+                      prev:
+                        type: string
+                        format: uri
+                        nullable: true
+                      next:
+                        type: string
+                        format: uri
+                        nullable: true
+
+  /vocabulary/{id}:
+    get:
+      tags:
+        - Vocabulary
+      summary: Get single vocabulary word
+      description: Returns detailed information about a specific vocabulary word
+      operationId: getVocabularyWord
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Vocabulary word ID
+          schema:
+            type: integer
+          example: 487
+      responses:
+        '200':
+          description: Vocabulary word retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/VocabularyWord'
+        '404':
+          description: Vocabulary word not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    VocabularyTask:
+      type: object
+      required:
+        - id
+        - wordId
+        - word
+        - definition
+        - exampleSentence
+        - topic
+        - topicName
+        - difficulty
+        - taskType
+        - correctAnswer
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique task identifier
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        wordId:
+          type: integer
+          description: Backend vocabulary ID
+          example: 487
+        word:
+          type: string
+          description: The vocabulary word to learn
+          example: "Serendipity"
+        definition:
+          type: string
+          description: Word definition
+          example: "The occurrence of finding valuable or pleasant things by chance"
+        exampleSentence:
+          type: string
+          description: Example sentence using the word
+          example: "Finding that rare book was pure serendipity."
+        topic:
+          type: string
+          description: Topic slug
+          example: "general"
+        topicName:
+          type: string
+          description: Human-readable topic name
+          example: "General Vocabulary"
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+          description: Difficulty level
+          example: "intermediate"
+        taskType:
+          type: string
+          enum: [text-input, image-recognition]
+          description: Type of learning task
+          example: "text-input"
+        imageUrl:
+          type: string
+          format: uri
+          description: AI-generated image URL (only for image-recognition tasks)
+          nullable: true
+          example: "https://api.example.com/images/telescope_abc123.jpg"
+        multipleChoiceOptions:
+          type: array
+          description: Multiple choice options (only for image-recognition tasks)
+          nullable: true
+          items:
+            type: string
+          minItems: 4
+          maxItems: 4
+          example: ["Microscope", "Telescope", "Binoculars", "Camera"]
+        correctAnswerIndex:
+          type: integer
+          description: Index of correct answer in multipleChoiceOptions (only for image-recognition)
+          nullable: true
+          minimum: 0
+          maximum: 3
+          example: 1
+        correctAnswer:
+          type: string
+          description: The correct answer for validation
+          example: "serendipity"
+        caseSensitive:
+          type: boolean
+          description: Whether answer validation is case-sensitive
+          example: false
+          default: false
+        createdAt:
+          type: string
+          format: date-time
+          description: Task creation timestamp
+          example: "2026-01-22T10:30:00Z"
+        expiresAt:
+          type: string
+          format: date-time
+          description: Cache expiration timestamp (optional)
+          nullable: true
+          example: "2026-01-23T10:30:00Z"
+
+    Topic:
+      type: object
+      required:
+        - id
+        - name
+        - slug
+        - difficulty
+      properties:
+        id:
+          type: integer
+          description: Topic ID
+          example: 1
+        name:
+          type: string
+          description: Human-readable topic name
+          example: "Business & Finance"
+        slug:
+          type: string
+          description: URL-friendly slug
+          example: "business"
+        description:
+          type: string
+          description: Topic description
+          nullable: true
+          example: "Vocabulary related to business, finance, and professional settings"
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+          description: Default difficulty for this topic
+          example: "intermediate"
+        icon:
+          type: string
+          description: Icon identifier (emoji or icon name)
+          nullable: true
+          example: "💼"
+        wordCount:
+          type: integer
+          description: Number of vocabulary words in this topic
+          example: 150
+        createdAt:
+          type: string
+          format: date-time
+          description: Topic creation timestamp
+          example: "2026-01-20T08:00:00Z"
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update timestamp
+          example: "2026-01-22T09:15:00Z"
+
+    VocabularyWord:
+      type: object
+      required:
+        - id
+        - topicId
+        - word
+        - definition
+        - exampleSentence
+        - difficulty
+      properties:
+        id:
+          type: integer
+          description: Vocabulary word ID
+          example: 487
+        topicId:
+          type: integer
+          description: Associated topic ID
+          example: 1
+        topic:
+          $ref: '#/components/schemas/Topic'
+          description: Associated topic object (included when requested)
+        word:
+          type: string
+          description: The vocabulary word
+          example: "Serendipity"
+        definition:
+          type: string
+          description: Word definition
+          example: "The occurrence of finding valuable or pleasant things by chance"
+        exampleSentence:
+          type: string
+          description: Example sentence
+          example: "Finding that rare book was pure serendipity."
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+          description: Difficulty level
+          example: "intermediate"
+        imageUrl:
+          type: string
+          format: uri
+          description: Cached image URL (if generated)
+          nullable: true
+          example: "https://api.example.com/images/serendipity_xyz789.jpg"
+        imagePrompt:
+          type: string
+          description: Prompt used for image generation
+          nullable: true
+          example: "A person happily discovering a rare book in a library"
+        cachedAt:
+          type: string
+          format: date-time
+          description: Image cache timestamp
+          nullable: true
+          example: "2026-01-21T15:45:00Z"
+        multipleChoiceOptions:
+          type: array
+          description: Pre-generated multiple choice options
+          nullable: true
+          items:
+            type: string
+          example: ["Coincidence", "Serendipity", "Destiny", "Fortune"]
+        usageCount:
+          type: integer
+          description: Number of times this word has been used in tasks
+          example: 42
+        lastUsedAt:
+          type: string
+          format: date-time
+          description: Last usage timestamp
+          nullable: true
+          example: "2026-01-22T10:30:00Z"
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation timestamp
+          example: "2026-01-20T08:00:00Z"
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update timestamp
+          example: "2026-01-22T10:30:00Z"
+
+    Error:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: Error type/code
+          example: "INVALID_REQUEST"
+        message:
+          type: string
+          description: Human-readable error message
+          example: "The topics parameter is required"
+        details:
+          type: object
+          description: Additional error details
+          nullable: true
+          additionalProperties: true
+        timestamp:
+          type: string
+          format: date-time
+          description: Error timestamp
+          example: "2026-01-22T10:30:00Z"
+
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: Optional API key for extension authentication (if implemented)
+
+security:
+  - ApiKeyAuth: []
+  - {} # Allow requests without authentication for public endpoints

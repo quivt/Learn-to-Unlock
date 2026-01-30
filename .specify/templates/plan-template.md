@@ -1,104 +1,177 @@
-# Implementation Plan: [FEATURE]
+# Implementation Plan: [FEATURE_NAME]
 
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
+**Constitution Version:** [CONSTITUTION_VERSION]
 
-**Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/commands/plan.md` for the execution workflow.
+**Created:** [CREATION_DATE]
 
-## Summary
+**Last Updated:** [LAST_UPDATE_DATE]
 
-[Extract from feature spec: primary requirement + technical approach from research]
+**Status:** [Draft | Review | Approved | In Progress | Completed]
 
-## Technical Context
+---
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
+## Constitution Compliance Checklist
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+Before proceeding, verify alignment with project constitution principles:
 
-## Constitution Check
+- [ ] **Code Quality Excellence:** Implementation approach maintains high code quality standards
+- [ ] **Testing Discipline:** Test strategy defined with coverage targets
+- [ ] **User Experience Consistency:** UX changes follow design system and accessibility guidelines
+- [ ] **Performance Standards:** Performance impact assessed and within acceptable thresholds
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+---
 
-[Gates determined based on constitution file]
+## Feature Overview
 
-## Project Structure
+### Summary
 
-### Documentation (this feature)
+[Brief description of the feature and its purpose]
 
-```text
-specs/[###-feature]/
-├── plan.md              # This file (/speckit.plan command output)
-├── research.md          # Phase 0 output (/speckit.plan command)
-├── data-model.md        # Phase 1 output (/speckit.plan command)
-├── quickstart.md        # Phase 1 output (/speckit.plan command)
-├── contracts/           # Phase 1 output (/speckit.plan command)
-└── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
-```
+### Scope
 
-### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
+**In Scope:**
+- [Item 1]
+- [Item 2]
 
-```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+**Out of Scope:**
+- [Item 1]
+- [Item 2]
 
-tests/
-├── contract/
-├── integration/
-└── unit/
+---
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
+## Technical Design
 
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
+### Architecture
 
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
+[Describe high-level architecture and component interactions]
 
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
-```
+### Key Components
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+1. **[Component Name]**
+   - Purpose: [Description]
+   - Location: [File path]
+   - Dependencies: [List dependencies]
 
-## Complexity Tracking
+### Data Flow
 
-> **Fill ONLY if Constitution Check has violations that must be justified**
+[Describe how data flows through the system]
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+---
+
+## Implementation Phases
+
+### Phase 1: [Phase Name]
+
+**Duration:** [Estimated time]
+
+**Tasks:**
+1. [Task description]
+2. [Task description]
+
+**Deliverables:**
+- [Deliverable 1]
+
+### Phase 2: [Phase Name]
+
+[Continue for each phase...]
+
+---
+
+## Testing Strategy
+
+### Unit Tests
+
+- Target Coverage: [X%]
+- Focus Areas: [List critical areas]
+
+### Integration Tests
+
+- [Test scenario 1]
+- [Test scenario 2]
+
+### Manual Testing
+
+- [ ] [Test case 1]
+- [ ] [Test case 2]
+
+### Performance Tests
+
+- Metrics to Monitor: [List metrics]
+- Acceptance Criteria: [Define thresholds]
+
+---
+
+## Performance Impact Analysis
+
+**Estimated Impact:**
+- Bundle Size: [+/- X KB]
+- Memory: [+/- X MB]
+- Init Time: [+/- X ms]
+
+**Mitigation Strategies:**
+[If negative impact, describe optimization approaches]
+
+---
+
+## UX Considerations
+
+### User Flows
+
+[Describe key user flows affected]
+
+### Accessibility
+
+- [ ] Keyboard navigation supported
+- [ ] Screen reader compatible
+- [ ] Color contrast meets WCAG 2.1 AA
+
+### Design System Compliance
+
+- [ ] Uses approved UI components
+- [ ] Follows spacing/typography standards
+- [ ] Supports dark mode
+
+---
+
+## Risks & Mitigations
+
+| Risk | Severity | Mitigation |
+|------|----------|------------|
+| [Risk description] | High/Med/Low | [Mitigation strategy] |
+
+---
+
+## Dependencies & Blockers
+
+- [Dependency or blocker item]
+
+---
+
+## Success Criteria
+
+- [ ] [Criterion 1]
+- [ ] [Criterion 2]
+- [ ] All constitution compliance checks passed
+- [ ] Test coverage targets met
+- [ ] Performance thresholds maintained
+
+---
+
+## Rollout Plan
+
+### Release Strategy
+
+[Describe phased rollout, feature flags, etc.]
+
+### Monitoring
+
+- Metrics to track: [List metrics]
+- Alert thresholds: [Define thresholds]
+
+### Rollback Plan
+
+[Describe how to safely rollback if issues arise]
+
+---
+
+_This plan adheres to project constitution v[CONSTITUTION_VERSION]_

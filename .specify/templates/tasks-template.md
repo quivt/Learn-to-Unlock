@@ -1,251 +1,271 @@
----
+# Task Breakdown: [FEATURE_NAME]
 
-description: "Task list template for feature implementation"
----
+**Constitution Version:** [CONSTITUTION_VERSION]
 
-# Tasks: [FEATURE NAME]
+**Plan Reference:** [Link to implementation plan]
 
-**Input**: Design documents from `/specs/[###-feature-name]/`
-**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
+**Created:** [CREATION_DATE]
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
-
-**Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
-
-## Format: `[ID] [P?] [Story] Description`
-
-- **[P]**: Can run in parallel (different files, no dependencies)
-- **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
-- Include exact file paths in descriptions
-
-## Path Conventions
-
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
-
-<!-- 
-  ============================================================================
-  IMPORTANT: The tasks below are SAMPLE TASKS for illustration purposes only.
-  
-  The /speckit.tasks command MUST replace these with actual tasks based on:
-  - User stories from spec.md (with their priorities P1, P2, P3...)
-  - Feature requirements from plan.md
-  - Entities from data-model.md
-  - Endpoints from contracts/
-  
-  Tasks MUST be organized by user story so each story can be:
-  - Implemented independently
-  - Tested independently
-  - Delivered as an MVP increment
-  
-  DO NOT keep these sample tasks in the generated tasks.md file.
-  ============================================================================
--->
-
-## Phase 1: Setup (Shared Infrastructure)
-
-**Purpose**: Project initialization and basic structure
-
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+**Sprint/Milestone:** [Sprint identifier]
 
 ---
 
-## Phase 2: Foundational (Blocking Prerequisites)
+## Task Categories
 
-**Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
-
-**⚠️ CRITICAL**: No user story work can begin until this phase is complete
-
-Examples of foundational tasks (adjust based on your project):
-
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
-
-**Checkpoint**: Foundation ready - user story implementation can now begin in parallel
+Tasks are organized by constitution principle to ensure balanced attention to all quality dimensions.
 
 ---
 
-## Phase 3: User Story 1 - [Title] (Priority: P1) 🎯 MVP
+## 🏗️ Implementation Tasks
 
-**Goal**: [Brief description of what this story delivers]
+Core development work to build the feature functionality.
 
-**Independent Test**: [How to verify this story works on its own]
+### Task ID-001: [Task Name]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+**Priority:** P0 | P1 | P2
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+**Estimated Effort:** [Story points or hours]
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+**Description:**
+[Detailed task description]
 
-### Implementation for User Story 1
+**Acceptance Criteria:**
+- [ ] [Criterion 1]
+- [ ] [Criterion 2]
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+**Dependencies:**
+- [Task ID or external dependency]
 
-**Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
+**Assigned To:** [Name or unassigned]
 
----
-
-## Phase 4: User Story 2 - [Title] (Priority: P2)
-
-**Goal**: [Brief description of what this story delivers]
-
-**Independent Test**: [How to verify this story works on its own]
-
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
-
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
-
-### Implementation for User Story 2
-
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
-
-**Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
+**Status:** [Backlog | Todo | In Progress | In Review | Done]
 
 ---
 
-## Phase 5: User Story 3 - [Title] (Priority: P3)
+## 🎨 UX/Design Tasks (Principle 3: User Experience Consistency)
 
-**Goal**: [Brief description of what this story delivers]
+Tasks focused on user interface, interaction design, and accessibility.
 
-**Independent Test**: [How to verify this story works on its own]
+### Task ID-101: [Task Name]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+**Priority:** P0 | P1 | P2
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+**Estimated Effort:** [Story points or hours]
 
-### Implementation for User Story 3
+**Description:**
+[Task description related to UX]
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+**Constitution Requirements:**
+- [ ] Design system compliance verified
+- [ ] Keyboard navigation implemented
+- [ ] Screen reader compatibility tested
+- [ ] Dark mode support added
+- [ ] Loading states implemented
+- [ ] Error messaging is user-friendly
 
-**Checkpoint**: All user stories should now be independently functional
+**Acceptance Criteria:**
+- [ ] [UX-specific criterion]
 
----
-
-[Add more user story phases as needed, following the same pattern]
-
----
-
-## Phase N: Polish & Cross-Cutting Concerns
-
-**Purpose**: Improvements that affect multiple user stories
-
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
-- [ ] TXXX Run quickstart.md validation
+**Status:** [Backlog | Todo | In Progress | In Review | Done]
 
 ---
 
-## Dependencies & Execution Order
+## 🧪 Testing Tasks (Principle 2: Testing Discipline)
 
-### Phase Dependencies
+Tasks dedicated to test creation, test infrastructure, and quality assurance.
 
-- **Setup (Phase 1)**: No dependencies - can start immediately
-- **Foundational (Phase 2)**: Depends on Setup completion - BLOCKS all user stories
-- **User Stories (Phase 3+)**: All depend on Foundational phase completion
-  - User stories can then proceed in parallel (if staffed)
-  - Or sequentially in priority order (P1 → P2 → P3)
-- **Polish (Final Phase)**: Depends on all desired user stories being complete
+### Task ID-201: [Task Name]
 
-### User Story Dependencies
+**Priority:** P0 | P1 | P2
 
-- **User Story 1 (P1)**: Can start after Foundational (Phase 2) - No dependencies on other stories
-- **User Story 2 (P2)**: Can start after Foundational (Phase 2) - May integrate with US1 but should be independently testable
-- **User Story 3 (P3)**: Can start after Foundational (Phase 2) - May integrate with US1/US2 but should be independently testable
+**Estimated Effort:** [Story points or hours]
 
-### Within Each User Story
+**Description:**
+[Task description related to testing]
 
-- Tests (if included) MUST be written and FAIL before implementation
-- Models before services
-- Services before endpoints
-- Core implementation before integration
-- Story complete before moving to next priority
+**Constitution Requirements:**
+- [ ] Unit tests achieve ≥80% coverage
+- [ ] Critical paths achieve ≥95% coverage
+- [ ] Integration tests verify cross-component behavior
+- [ ] Edge cases explicitly tested
+- [ ] Error paths covered
+- [ ] Tests are deterministic and fast (<100ms)
 
-### Parallel Opportunities
+**Coverage Target:** [X%]
 
-- All Setup tasks marked [P] can run in parallel
-- All Foundational tasks marked [P] can run in parallel (within Phase 2)
-- Once Foundational phase completes, all user stories can start in parallel (if team capacity allows)
-- All tests for a user story marked [P] can run in parallel
-- Models within a story marked [P] can run in parallel
-- Different user stories can be worked on in parallel by different team members
+**Acceptance Criteria:**
+- [ ] [Testing-specific criterion]
+
+**Status:** [Backlog | Todo | In Progress | In Review | Done]
 
 ---
 
-## Parallel Example: User Story 1
+## ⚡ Performance Tasks (Principle 4: Performance Standards)
 
-```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+Tasks focused on optimization, monitoring, and resource efficiency.
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+### Task ID-301: [Task Name]
+
+**Priority:** P0 | P1 | P2
+
+**Estimated Effort:** [Story points or hours]
+
+**Description:**
+[Task description related to performance]
+
+**Constitution Requirements:**
+- [ ] Initialization time < 100ms verified
+- [ ] Content script impact < 50ms verified
+- [ ] Memory footprint < 50MB verified
+- [ ] Event-driven patterns used (no polling)
+- [ ] Network requests optimized (batching/caching)
+- [ ] Bundle size impact < 5% or justified
+
+**Performance Metrics:**
+- Baseline: [Current measurement]
+- Target: [Goal measurement]
+
+**Acceptance Criteria:**
+- [ ] [Performance-specific criterion]
+
+**Status:** [Backlog | Todo | In Progress | In Review | Done]
+
+---
+
+## 🔍 Code Quality Tasks (Principle 1: Code Quality Excellence)
+
+Tasks focused on refactoring, documentation, and maintainability improvements.
+
+### Task ID-401: [Task Name]
+
+**Priority:** P0 | P1 | P2
+
+**Estimated Effort:** [Story points or hours]
+
+**Description:**
+[Task description related to code quality]
+
+**Constitution Requirements:**
+- [ ] Style guide compliance verified
+- [ ] Functions are single-purpose
+- [ ] Complex logic documented
+- [ ] Magic numbers replaced with constants
+- [ ] Code duplication eliminated
+- [ ] Public APIs fully typed and documented
+
+**Acceptance Criteria:**
+- [ ] [Quality-specific criterion]
+
+**Status:** [Backlog | Todo | In Progress | In Review | Done]
+
+---
+
+## 📝 Documentation Tasks
+
+Tasks for updating documentation, examples, and onboarding materials.
+
+### Task ID-501: [Task Name]
+
+**Priority:** P0 | P1 | P2
+
+**Estimated Effort:** [Story points or hours]
+
+**Description:**
+[Documentation task description]
+
+**Acceptance Criteria:**
+- [ ] [Documentation criterion]
+
+**Status:** [Backlog | Todo | In Progress | In Review | Done]
+
+---
+
+## 🐛 Bug Fixes & Technical Debt
+
+Known issues discovered during implementation that must be addressed.
+
+### Task ID-601: [Bug/Debt Description]
+
+**Priority:** P0 | P1 | P2
+
+**Severity:** Critical | High | Medium | Low
+
+**Description:**
+[Bug description and impact]
+
+**Root Cause:**
+[If known]
+
+**Fix Approach:**
+[Proposed solution]
+
+**Acceptance Criteria:**
+- [ ] [Fix verification criterion]
+
+**Status:** [Backlog | Todo | In Progress | In Review | Done]
+
+---
+
+## 🚀 Deployment & Release Tasks
+
+Tasks related to CI/CD, release preparation, and rollout.
+
+### Task ID-701: [Task Name]
+
+**Priority:** P0 | P1 | P2
+
+**Estimated Effort:** [Story points or hours]
+
+**Description:**
+[Deployment task description]
+
+**Acceptance Criteria:**
+- [ ] [Deployment criterion]
+
+**Status:** [Backlog | Todo | In Progress | In Review | Done]
+
+---
+
+## Summary Metrics
+
+### Task Distribution by Principle
+
+- Implementation: [X tasks]
+- UX Tasks: [X tasks] (Principle 3)
+- Testing Tasks: [X tasks] (Principle 2)
+- Performance Tasks: [X tasks] (Principle 4)
+- Code Quality Tasks: [X tasks] (Principle 1)
+- Documentation: [X tasks]
+- Bugs/Debt: [X tasks]
+- Deployment: [X tasks]
+
+### Status Overview
+
+- Backlog: [X tasks]
+- Todo: [X tasks]
+- In Progress: [X tasks]
+- In Review: [X tasks]
+- Done: [X tasks]
+
+**Total:** [X tasks]
+
+---
+
+## Dependencies Graph
+
+```
+[Visual or textual representation of task dependencies]
+Task-001 → Task-002 → Task-003
+         ↓
+      Task-101
 ```
 
 ---
 
-## Implementation Strategy
+## Sprint Planning Notes
 
-### MVP First (User Story 1 Only)
-
-1. Complete Phase 1: Setup
-2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
-3. Complete Phase 3: User Story 1
-4. **STOP and VALIDATE**: Test User Story 1 independently
-5. Deploy/demo if ready
-
-### Incremental Delivery
-
-1. Complete Setup + Foundational → Foundation ready
-2. Add User Story 1 → Test independently → Deploy/Demo (MVP!)
-3. Add User Story 2 → Test independently → Deploy/Demo
-4. Add User Story 3 → Test independently → Deploy/Demo
-5. Each story adds value without breaking previous stories
-
-### Parallel Team Strategy
-
-With multiple developers:
-
-1. Team completes Setup + Foundational together
-2. Once Foundational is done:
-   - Developer A: User Story 1
-   - Developer B: User Story 2
-   - Developer C: User Story 3
-3. Stories complete and integrate independently
+[Any additional context for sprint planning meetings]
 
 ---
 
-## Notes
-
-- [P] tasks = different files, no dependencies
-- [Story] label maps task to specific user story for traceability
-- Each user story should be independently completable and testable
-- Verify tests fail before implementing
-- Commit after each task or logical group
-- Stop at any checkpoint to validate story independently
-- Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
+_This task breakdown adheres to project constitution v[CONSTITUTION_VERSION]_
